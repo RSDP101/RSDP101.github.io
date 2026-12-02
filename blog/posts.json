@@ -3,7 +3,6 @@
     "slug": "lemma-difficulty",
     "title": "What makes a Lean lemma hard? Predicting proof difficulty from code alone",
     "date": "2026-11-29",
-    "url": "https://lemmaverify.com/research/lemma-difficulty",
     "summary": "Predicting which of two Lean lemmas is harder from code alone: size-matched pairs, LLM-judge labels, and interpretable features tested on held-out repositories."
   },
   {

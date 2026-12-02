@@ -67,7 +67,7 @@
         listEl.innerHTML = posts.map(function(p) {
           var d = new Date((p.date || '') + 'T00:00:00Z');
           var dateStr = isNaN(d) ? (p.date || '') : fmt.format(d);
-          return '<a class="card" href="' + (p.url && /^https:\/\//.test(p.url) ? escapeHtml(p.url) : 'post.html?slug=' + encodeURIComponent(p.slug)) + '">' +
+          return '<a class="card" href="post.html?slug=' + encodeURIComponent(p.slug) + '">' +
             '<div class="card-date">' + escapeHtml(dateStr) + '</div>' +
             '<div class="card-title">' + escapeHtml(p.title) + '</div>' +
             (p.summary ? '<p class="card-excerpt">' + escapeHtml(p.summary) + '</p>' : '') +

@@ -136,6 +136,12 @@
           (meta.title ? '<h1>' + titleStr + '</h1>' : '') +
           (dateStr ? '<div class="post-meta">' + escapeHtml(dateStr) + '</div>' : '') +
           html;
+        // Run any <script> a post carries (innerHTML does not execute them).
+        postEl.querySelectorAll('script').forEach(function(old) {
+          var s = document.createElement('script');
+          s.textContent = old.textContent;
+          old.replaceWith(s);
+        });
       }).catch(function(err) {
         postEl.innerHTML = '<p style="color: var(--muted);">Could not load post (' + escapeHtml(err.message) + '). <a href="./">See all posts</a>.</p>';
       });
